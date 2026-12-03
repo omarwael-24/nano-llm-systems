@@ -2,7 +2,7 @@
 
 `nano-llm-systems` is a from-scratch language modeling stack built to study the systems side of modern LLMs. It covers tokenization, Transformer architecture, Triton GPU kernels, distributed training, data filtering, and post-training in a single Python package (`llm-core`).
 
-The repository is currently in its initial scaffold stage. Modules, configs, scripts, tests, and notes are laid out and will be filled in stage by stage.
+The byte-level BPE tokenizer (`src/llm_core/tokenizer/bpe.py`) and its unit tests (`tests/test_tokenizer.py`) are implemented. The remaining modules, configs, scripts, and notes are laid out and will be built out stage by stage.
 
 ## Repository Layout
 
@@ -10,7 +10,8 @@ The repository is currently in its initial scaffold stage. Modules, configs, scr
 nano-llm-systems/
 ├── pyproject.toml              # Package metadata and dependencies (llm-core)
 ├── src/llm_core/               # Core library code
-│   ├── tokenizer/              # Tokenizer implementation
+│   ├── tokenizer/              # Byte-level BPE tokenizer
+│   │   └── bpe.py              # BPETokenizer (train, encode, decode, save/load)
 │   ├── models/                 # Transformer architecture and model components
 │   ├── kernels/                # Custom Triton GPU kernels
 │   ├── distributed/            # Distributed training and parallelism utilities
@@ -114,7 +115,9 @@ Benchmark numbers will be added here and saved under `benchmarks/` once the base
 
 ## Roadmap / Progress
 
-- [ ] **Tokenization & Base Architecture** — tokenizer (`src/llm_core/tokenizer/`), Transformer layers (`src/llm_core/models/`), base training loop (`scripts/train.py`, `configs/train_small.yaml`), tests (`tests/test_tokenizer.py`, `tests/test_attention.py`), and notes (`notes/01_tokenization_and_basics.md`).
+- [ ] **Tokenization & Base Architecture**
+  - [x] Byte-level BPE tokenizer (`src/llm_core/tokenizer/bpe.py`) and tests (`tests/test_tokenizer.py`)
+  - [ ] Transformer layers (`src/llm_core/models/`), attention tests (`tests/test_attention.py`), base training loop (`scripts/train.py`, `configs/train_small.yaml`), and notes (`notes/01_tokenization_and_basics.md`)
 - [ ] **Triton Kernels** — custom GPU kernels (`src/llm_core/kernels/`), numerical equivalence tests (`tests/test_triton_kernel.py`), benchmarks (`scripts/benchmark_kernels.py`), and notes (`notes/02_gpu_architecture_triton.md`).
 - [ ] **Distributed Training & Scaling Laws** — distributed training and FSDP (`src/llm_core/distributed/`, `configs/distributed_fsdp.yaml`) and notes (`notes/03_parallelism_and_scaling.md`).
 - [ ] **Data Filtering** — data loading, preprocessing, and filtering pipelines (`src/llm_core/data/`).

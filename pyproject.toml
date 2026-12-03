@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-core"
+version = "0.1.0"
+description = "Language Modeling from Scratch: Tokenizers, Transformers, Triton Kernels, Distributed Training & Post-Training"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2.0",
+    "einops>=0.7.0",
+    "numpy",
+    "pyyaml",
+    "tqdm",
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

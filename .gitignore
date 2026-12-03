@@ -1,0 +1,32 @@
+# Python & Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# ML & Deep Learning Heavy Files
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.ckpt
+*.onnx
+*.parquet
+*.jsonl
+*.npy
+*.npz
+data/
+datasets/
+checkpoints/
+wandb/
+mlruns/
+
+# IDEs & OS
+.vscode/
+.idea/
+.DS_Store
